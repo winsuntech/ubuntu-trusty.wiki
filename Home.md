@@ -30,7 +30,29 @@ sudo dpkg -i kernel-package_13.003_all.deb
 ```
 git clone https://github.com/winsuntech/ubuntu-trusty.git --branch lts-backport-wily-barcelona --single-branch
 ```
+# Configure the Kernel
+
+```
+cd ubuntu-trusty
+cp nasconfig/barcelona .config
+```
 
 # Build
+
+```
+make-kpkg --rootcmd=fakeroot --initrd --jobs=10 --append-to-version=.01 --revision=01 kernel_image kernel_headers
+```
+
+bump the `--append-to-version` according to version policy.
+
+Two deb packages will be generated.
+
+# Installation
+
+In chrooted Ubuntu core rootfs:
+
+```
+dpkg -i .deb
+```
 
 
